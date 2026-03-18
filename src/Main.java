@@ -8,8 +8,8 @@ public class Main {
         System.out.printf("Масив ініціалізовано. Розмір: %d, Потоків: %d %n",
                 dim, threadNum);
 
-        var result = arrMin.threadMin();
+        int[] result = arrMin.threadMin();
         System.out.printf("Мінімальний елемент: %d (індекс: %d)",
-                result.minValue, result.minIndex);
+                result[0], result[1]);
     }
 }

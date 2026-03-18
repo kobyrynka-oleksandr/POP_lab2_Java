@@ -18,12 +18,10 @@ public class ArrMin {
         arr[randomIndex] = -rand.nextInt(9000) - 1000;
     }
 
-    public static class MinResult {
-        public final int minValue;
-        public final int minIndex;
-        public MinResult(int minValue, int minIndex) {
-            this.minValue = minValue;
-            this.minIndex = minIndex;
+    public synchronized void collectMin(int localMinValue, int localMinIndex) {
+        if (localMinValue < globalMinValue) {
+            globalMinValue = localMinValue;
+            globalMinIndex = localMinIndex;
         }
     }
 
@@ -31,19 +29,12 @@ public class ArrMin {
     private int globalMinIndex = -1;
     private int threadCount = 0;
 
-    public synchronized void collectMin(MinResult localMin) {
-        if (localMin.minValue < globalMinValue) {
-            globalMinValue = localMin.minValue;
-            globalMinIndex = localMin.minIndex;
-        }
-    }
-
     public synchronized void incThreadCount() {
         threadCount++;
         notify();
     }
 
-    private synchronized MinResult getGlobalMin() {
+    private synchronized int[] getGlobalMin() {
         while (threadCount < threadNum) {
             try {
                 wait();
@@ -51,10 +42,10 @@ public class ArrMin {
                 Thread.currentThread().interrupt();
             }
         }
-        return new MinResult(globalMinValue, globalMinIndex);
+        return new int[]{globalMinValue, globalMinIndex};
     }
 
-    public MinResult threadMin() {
+    public int[] threadMin() {
         MinThread[] threads = new MinThread[threadNum];
         int partSize = dim / threadNum;
 

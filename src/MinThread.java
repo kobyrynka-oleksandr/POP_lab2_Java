@@ -21,7 +21,7 @@ public class MinThread extends Thread {
             }
         }
 
-        arrMin.collectMin(new ArrMin.MinResult(minValue, minIndex));
+        arrMin.collectMin(minValue, minIndex);
         arrMin.incThreadCount();
     }
 }
